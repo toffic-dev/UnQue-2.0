@@ -1,8 +1,39 @@
-import { authMiddleware } from "../middleware/auth.js";
-import express from "express"
-import {getAvailableSlots, bookAppointment, getStudentAppointments} from "../controllers/general.js"
+
+import express from "express";
+import {
+  authMiddleware,
+  studentMiddleware,
+} from "../middleware/auth.js";
+
+import {
+  getAvailableSlots,
+  bookAppointment,
+  getStudentAppointments,
+} from "../controllers/general.js";
+
 const router = express.Router();
-router.get("/professor/:professorId/availability",authMiddleware,getAvailableSlots);
-router.post('/book', authMiddleware, bookAppointment);
-router.get('/appointments', authMiddleware, getStudentAppointments);
+
+// Authenticated users can view professor availability.
+router.get(
+  "/professor/:professorId/availability",
+  authMiddleware,
+  getAvailableSlots
+);
+
+// Only authenticated students can book appointments.
+router.post(
+  "/book",
+  authMiddleware,
+  studentMiddleware,
+  bookAppointment
+);
+
+// Only authenticated students can view their appointments.
+router.get(
+  "/appointments",
+  authMiddleware,
+  studentMiddleware,
+  getStudentAppointments
+);
+
 export default router;

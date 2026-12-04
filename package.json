@@ -5,25 +5,18 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "dev": "nodemon server.js",
-    "test": "jest"
+    "dev": "node --watch index.js"
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "bcrypt": "^5.1.1",
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
     "helmet": "^8.0.0",
     "jsonwebtoken": "^9.0.2",
-    "moment": "^2.30.1",
     "mongoose": "^8.8.4",
-    "morgan": "^1.10.0",
-    "nodemon": "^3.1.7"
-  },
-  "devDependencies": {
-    "jest": "^23.6.0"
+    "morgan": "^1.10.0"
   }
 }
